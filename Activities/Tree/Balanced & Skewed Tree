@@ -1,0 +1,30 @@
+//Pseudocode – Check Balanced or Skewed
+//First, calculate height of each subtree.
+
+
+FUNCTION height(root)
+
+    IF root = NULL
+        RETURN 0
+
+    leftHeight = height(root.left)
+    rightHeight = height(root.right)
+
+    RETURN 1 + MAX(leftHeight, rightHeight)
+
+
+// Now check whether the tree is balanced:
+
+FUNCTION isBalanced(root)
+
+    IF root = NULL
+        RETURN TRUE
+
+    leftHeight = height(root.left)
+    rightHeight = height(root.right)
+
+    IF ABS(leftHeight - rightHeight) > 1
+        RETURN FALSE
+
+    RETURN isBalanced(root.left)
+           AND isBalanced(root.right)
