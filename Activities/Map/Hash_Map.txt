@@ -1,0 +1,53 @@
+Hash Map na Key-Value pair format-la data store panra Data Structure.
+
+Example: Student details store pannanum.
+Key (Roll Number)	Value (Name)
+101	Arun
+102	Bala
+103	Priya
+104	Santhosh
+
+Inga:
+- Key → Student Roll Number
+- Value → Student Name
+Suppose get(103) nu search panna, Priya return aagum.
+
+
+
+
+// Pseudocode
+FUNCTION put(key, value)
+
+    index = hash(key)
+
+    IF bucket[index] contains key
+        UPDATE its value
+        RETURN
+
+    ADD (key, value) to bucket[index]
+
+
+
+// Dry Run
+Table size = 7.
+
+Hash function:
+index = key % 7
+
+
+Insert these values:
+Key	Value	Calculation	Index
+101	Anu	101 % 7 = 3	3
+102	Bala	102 % 7 = 4	4
+103	Esha	103 % 7 = 5	5
+104	Dev	104 % 7 = 6	6
+
+Final table:
+Index	Key	Value
+0	—	Empty
+1	—	Empty
+2	—	Empty
+3	101	Anu
+4	102	Bala
+5	103	Esha
+6	104	Dev
