@@ -1,0 +1,72 @@
+FUNCTION selectionSort(arr)
+
+    n = LENGTH(arr)
+
+    FOR i = 0 TO n - 2
+
+        minIndex = i
+
+        FOR j = i + 1 TO n - 1
+
+            IF arr[j] < arr[minIndex] THEN
+
+                minIndex = j
+
+        temp = arr[i]
+        arr[i] = arr[minIndex]
+        arr[minIndex] = temp
+
+    RETURN arr
+
+
+
+
+DRY Run
+
+Pass 1
+
+Initial:
+
+[45, 7, 35, 8, 6]
+- i = 0
+- minIndex = 0
+- 7 < 45 → Yes → minIndex = 1
+- 35 < 7 → No
+- 8 < 7 → No
+- 6 < 7 → Yes → minIndex = 4
+Smallest element = 6.
+
+Swap arr[0] and arr[4].
+Pass 1
+[6, 7, 35, 8, 45]
+
+Pass 2
+- i = 1
+- minIndex = 1
+- 35 < 7 → No
+- 8 < 7 → No
+- 45 < 7 → No
+Smallest element = 7.
+
+No change needed.
+Pass 2
+[6, 7, 35, 8, 45]
+
+Pass 3
+- i = 2
+- minIndex = 2
+- 8 < 35 → Yes → minIndex = 3
+- 45 < 8 → No
+Smallest element = 8.
+
+Swap 35 and 8.
+Pass 3
+[6, 7, 8, 35, 45]
+
+Pass 4
+- i = 3
+- minIndex = 3
+- 45 < 35 → No
+No swap needed.
+Pass 4
+[6, 7, 8, 35, 45]
