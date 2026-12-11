@@ -1,0 +1,111 @@
+CLASS DequeQueue
+
+    FUNCTION DequeQueue()
+        this.items ← NEW DEQUE
+        this.shifts ← 0
+
+    FUNCTION enqueue(item)
+        this.items.add_right(item)
+
+    FUNCTION dequeue()
+        IF this.is_empty() THEN RETURN "Empty"
+        RETURN this.items.remove_left()
+
+    FUNCTION peek()
+        IF this.is_empty() THEN RETURN "Empty"
+        RETURN this.items.peek_left()
+
+    FUNCTION size()
+        RETURN LENGTH(this.items)
+
+    FUNCTION is_empty()
+        RETURN LENGTH(this.items) == 0
+
+    FUNCTION shift_count()
+        RETURN this.shifts
+
+
+queue ← NEW DequeQueue()
+queue.enqueue("A")
+queue.enqueue("B")
+queue.enqueue("C")
+queue.dequeue()
+queue.peek()
+queue.size()
+queue.shift_count()
+
+
+DRY RUN – DEQUE (DOUBLE-ENDED QUEUE)
+TEST CASE 1:
+
+Initial values:
+queue = []
+shifts = 0
+
+Step 1:
+queue.enqueue("A")
+
+Add A to the right end.
+
+queue = [A]
+shifts = 0
+
+Step 2:
+queue.enqueue("B")
+
+Add B to the right end.
+
+queue = [A, B]
+shifts = 0
+
+Step 3:
+queue.enqueue("C")
+
+Add C to the right end.
+
+queue = [A, B, C]
+shifts = 0
+
+Step 4:
+queue.dequeue()
+
+Remove the leftmost element (A).
+
+Removed element = A
+
+queue = [B, C]
+shifts = 0
+
+Step 5:
+queue.peek()
+
+Check the leftmost element without removing it.
+
+Front element = B
+
+queue = [B, C]
+
+Step 6:
+queue.size()
+
+Count the number of elements.
+
+size = 2
+
+Step 7:
+queue.shift_count()
+
+Return the number of shifting operations.
+
+shifts = 0
+
+FINAL OUTPUT:
+
+dequeue() = A
+peek() = B
+size() = 2
+shift_count() = 0
+
+FINAL QUEUE:
+
+queue = [B, C]
