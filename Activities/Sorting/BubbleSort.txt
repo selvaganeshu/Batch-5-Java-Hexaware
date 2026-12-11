@@ -1,0 +1,30 @@
+FUNCTION bubbleSort(arr)
+
+    n = LENGTH(arr)
+
+    FOR pass = 0 TO n - 2
+
+        FOR i = 0 TO n - 2 - pass
+
+            IF arr[i] > arr[i + 1] THEN
+
+                temp = arr[i]
+                arr[i] = arr[i + 1]
+                arr[i + 1] = temp
+
+    RETURN arr
+
+
+Dry Run
+Initial array:
+
+[45, 7, 35, 8, 6]
+Pass	Array after pass
+Initial	45, 7, 35, 8, 6
+1	7, 35, 8, 6, 45
+2	7, 8, 6, 35, 45
+3	7, 6, 8, 35, 45
+4	6, 7, 8, 35, 45
+
+Sorted Array
+[6, 7, 8, 35, 45]
