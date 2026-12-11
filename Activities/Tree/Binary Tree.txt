@@ -1,0 +1,55 @@
+          10
+         /  \
+        20   30
+       / \   / \
+      40 50 60 70
+
+
+- Root = 10
+- Left Child = 20
+- Right Child = 30
+- Parent = 20 (for 40 and 50)
+- Leaf Nodes = 40, 50, 60, 70
+
+          10          Level 0
+         /  \
+        20   30       Level 1
+       / \
+      40  50          Level 2
+
+
+- 10 is Root.
+- 20 and 30 are siblings.
+- 40 and 50 are siblings.
+- 40, 50, 30 are leaf nodes.
+
+
+
+
+Create Binary Tree – Pseudocode
+
+FUNCTION createTree()
+
+    root = NEW Node(10)
+
+    root.left = NEW Node(20)
+    root.right = NEW Node(30)
+
+    root.left.left = NEW Node(40)
+    root.left.right = NEW Node(50)
+
+    root.right.left = NEW Node(60)
+    root.right.right = NEW Node(70)
+
+    RETURN root
+
+
+Dry Run:
+Step	Operation	Result
+1	Create Node(10)	Root = 10
+2	root.left = 20	20 is left child
+3	root.right = 30	30 is right child
+4	20.left = 40	40 is left child of 20
+5	20.right = 50	50 is right child of 20
+6	30.left = 60	60 is left child of 30
+7	30.right = 70	70 is right child of 30
