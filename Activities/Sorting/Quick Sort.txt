@@ -1,0 +1,108 @@
+FUNCTION quickSort(arr, low, high)
+
+    IF low < high THEN
+
+        pivotIndex = partition(arr, low, high)
+
+        quickSort(arr, low, pivotIndex - 1)
+
+        quickSort(arr, pivotIndex + 1, high)
+
+    RETURN arr
+
+
+//Parition
+
+FUNCTION partition(arr, low, high)
+
+    pivot = arr[high]
+
+    i = low - 1
+
+    FOR j = low TO high - 1
+
+        IF arr[j] < pivot THEN
+
+            i = i + 1
+
+            SWAP arr[i] AND arr[j]
+
+    SWAP arr[i + 1] AND arr[high]
+
+    RETURN i + 1
+
+
+
+
+
+Complete Dry Run
+Initial array:
+
+[45, 7, 35, 8, 6]
+Pass 1 – First Partition
+- low = 0
+- high = 4
+- pivot = 6
+- i = -1
+j	arr[j]	Comparison	Action
+0	45	45 < 6?	No
+1	7	7 < 6?	No
+2	35	35 < 6?	No
+3	8	8 < 6?	No
+
+Now swap arr[i+1] with pivot.
+
+Swap arr[0] and arr[4].
+Pivot 6 placed
+[6, 7, 35, 8, 45]
+
+Pivot 6 correct position-la irukku.
+Pass 2 – Right Partition
+Now left side empty.
+
+Right side:
+
+[7, 35, 8, 45]
+- low = 1
+- high = 4
+- pivot = 45
+- i = 0
+j	Value	Comparison	Action
+1	7	7 < 45	Swap
+2	35	35 < 45	Swap
+3	8	8 < 45	Swap
+
+Finally pivot 45 correct position-la irukkum.
+
+Array:
+
+[6, 7, 35, 8, 45]
+Pass 3 – Next Partition
+Now consider:
+
+[7, 35, 8]
+- low = 1
+- high = 3
+- pivot = 8
+- i = 0
+j	Value	Comparison	Action
+1	7	7 < 8	Swap
+2	35	35 < 8	No
+
+Finally swap 35 and 8.
+Pivot 8 placed
+[6, 7, 8, 35, 45]
+
+Now remaining partitions contain only one element or zero elements. So sorting complete.
+6. Complete Dry Run Summary
+Initial Array
+[45, 7, 35, 8, 6]
+
+Partition 1 – Pivot = 6
+[6, 7, 35, 8, 45]
+
+Partition 2 – Pivot = 45
+[6, 7, 35, 8, 45]
+
+Partition 3 – Pivot = 8
+[6, 7, 8, 35, 45]
