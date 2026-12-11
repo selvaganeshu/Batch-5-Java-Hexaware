@@ -1,0 +1,148 @@
+// Divide the array
+
+FUNCTION mergeSort(arr)
+
+    IF LENGTH(arr) <= 1
+        RETURN arr
+
+    mid = FLOOR(LENGTH(arr) / 2)
+
+    left = FIRST HALF of arr
+    right = SECOND HALF of arr
+
+    left = mergeSort(left)
+    right = mergeSort(right)
+
+    RETURN merge(left, right)
+
+
+// Combined the Sorted Array
+
+FUNCTION merge(left, right)
+
+    result = EMPTY LIST
+
+    i = 0
+    j = 0
+
+    WHILE i < LENGTH(left) AND j < LENGTH(right)
+
+        IF left[i] < right[j]
+
+            ADD left[i] TO result
+            i = i + 1
+
+        ELSE
+
+            ADD right[j] TO result
+            j = j + 1
+
+    WHILE i < LENGTH(left)
+
+        ADD left[i] TO result
+        i = i + 1
+
+    WHILE j < LENGTH(right)
+
+        ADD right[j] TO result
+        j = j + 1
+
+    RETURN result
+
+
+
+
+
+Complete Dry Run
+Let's dry run our example:
+
+[45, 7, 35, 8, 6]
+
+Step 1: Divide the array
+
+First, calculate middle:
+
+mid = floor(5 / 2) = 2
+Level 1 – First Split
+[45, 7, 35, 8, 6]
+
+
+[45, 7]
+
+
+[35, 8, 6]
+
+
+
+
+Step 2: Divide again
+
+[45, 7] becomes:
+- [45]
+- [7]
+[35, 8, 6] becomes:
+- [35]
+- [8, 6]
+Again divide [8, 6]:
+- [8]
+- [6]
+Final Division
+[45]
+
+
+[7]
+
+
+[35]
+
+
+[8]
+
+
+[6]
+
+
+
+Base case reached
+Each array has only one element. So it is already sorted.
+
+Step 3: Merge the elements
+
+Now important part: compare and merge.
+
+Merge 1: [45] and [7]
+- Compare 45 and 7.
+- 7 is smaller → add 7.
+- Remaining 45 → add 45.
+Result: [7, 45]
+
+Merge 2: [8] and [6]
+- Compare 8 and 6.
+- 6 is smaller → add 6.
+- Remaining 8 → add 8.
+Result: [6, 8]
+
+Merge 3: [35] and [6, 8]
+- 35 vs 6 → 6 smaller.
+- 35 vs 8 → 8 smaller.
+- Remaining 35 → add 35.
+Result: [6, 8, 35]
+
+Step 4: Final Merge
+
+Now we have:
+
+Left = [7, 45]
+
+Right = [6, 8, 35]
+
+Let's compare one by one:
+Comparison	Smaller value	Result
+7 vs 6	6	[6]
+7 vs 8	7	[6, 7]
+45 vs 8	8	[6, 7, 8]
+45 vs 35	35	[6, 7, 8, 35]
+Remaining 45	45	[6, 7, 8, 35, 45]
+
+Final Sorted Array
+[6, 7, 8, 35, 45]
