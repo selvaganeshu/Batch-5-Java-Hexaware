@@ -1,0 +1,71 @@
+FUNCTION insertionSort(arr)
+
+    n = LENGTH(arr)
+
+    FOR i = 1 TO n - 1
+
+        key = arr[i]
+
+        j = i - 1
+
+        WHILE j >= 0 AND arr[j] > key
+
+            arr[j + 1] = arr[j]
+
+            j = j - 1
+
+        arr[j + 1] = key
+
+    RETURN arr
+
+
+
+Dry run 
+
+Initial array:
+
+[45, 7, 35, 8, 6]
+
+Pass 1:
+- i = 1
+- key = 7
+- j = 0
+- Compare 45 > 7 → TRUE
+- Shift 45 right.
+- Insert 7 at index 0.
+Pass 1
+[7, 45, 35, 8, 6]
+
+Pass 2:
+- i = 2
+- key = 35
+- j = 1
+- Compare 45 > 35 → TRUE
+- Shift 45 right.
+- Compare 7 > 35 → FALSE.
+- Insert 35 at index 1.
+Pass 2
+[7, 35, 45, 8, 6]
+
+Pass 3:
+- i = 3
+- key = 8
+- j = 2
+- 45 > 8 → TRUE (shift)
+- 35 > 8 → TRUE (shift)
+- 7 > 8 → FALSE
+- Insert 8 at index 1.
+Pass 3
+[7, 8, 35, 45, 6]
+
+Pass 4:
+- i = 4
+- key = 6
+- j = 3
+- 45 > 6 → TRUE (shift)
+- 35 > 6 → TRUE (shift)
+- 8 > 6 → TRUE (shift)
+- 7 > 6 → TRUE (shift)
+- Insert 6 at index 0.
+Pass 4
+[6, 7, 8, 35, 45]
